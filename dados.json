@@ -1,0 +1,309 @@
+{
+ "atualizado_em": "2026-12-09T12:14:34Z",
+ "indicadores": [
+  {
+   "id": "inadimplentes",
+   "grupo": "critica",
+   "rotulo": "Brasileiros inadimplentes",
+   "valor": 84.6,
+   "texto": "84,6 milhões",
+   "detalhe": "Recorde histórico (Serasa, out/2026). Em set/2026, pela 1ª vez mais da metade dos adultos (51,1%).",
+   "fonte": "Band / Serasa",
+   "url": "https://www.band.com.br/nacional/sp/inadimplencia-bate-recorde-e-atinge-846-milhoes-de-brasileiros-2"
+  },
+  {
+   "id": "divida",
+   "grupo": "critica",
+   "rotulo": "Dívida bruta do governo",
+   "valor": 83.7,
+   "texto": "83,7% do PIB",
+   "detalhe": "Out/2026, maior nível desde mar/2021. Era 71,7% em dez/2022: +12 pontos no 3º mandato.",
+   "fonte": "Folhapress / Banco Central",
+   "url": "https://www.tnh1.com.br/noticia/nid/divida-bruta-do-brasil-sobe-a-837-do-pib-em-outubro-nivel-mais-alto-em-cinco-anos-mostra-bc/"
+  },
+  {
+   "id": "juros_divida",
+   "grupo": "critica",
+   "rotulo": "Juros pagos sobre a dívida (12 meses)",
+   "valor": 1.216,
+   "texto": "R$ 1,216 trilhão",
+   "detalhe": "Acumulado em 12 meses até out/2026.",
+   "fonte": "Times Brasil / Banco Central",
+   "url": "https://timesbrasil.com.br/brasil/divida-publica-chega-a-r-113-trilhoes-em-outubro-valor-equivale-a-837-do-pib/"
+  },
+  {
+   "id": "selic",
+   "grupo": "critica",
+   "rotulo": "Taxa Selic",
+   "valor": 13.75,
+   "texto": "13,75% ao ano",
+   "detalhe": "Ficou em 15% por 10 meses (jun/2025–mar/2026), o maior nível em quase 20 anos. Cortes pararam em nov/2026.",
+   "fonte": "Metrópoles / Copom",
+   "url": "https://www.metropoles.com/brasil/copom-mantem-taxa-selic-e-juros-ficam-em-1375-ao-ano"
+  },
+  {
+   "id": "inflacao",
+   "grupo": "critica",
+   "rotulo": "Inflação 12 meses (IPCA-15 nov)",
+   "valor": 4.64,
+   "texto": "4,64%",
+   "detalhe": "Acima do teto da meta (4,5%). Alimentos puxaram a alta; tomate e cebola em destaque.",
+   "fonte": "Central do Varejo / IBGE",
+   "url": "https://centraldovarejo.com.br/?p=47884"
+  },
+  {
+   "id": "empresas",
+   "grupo": "critica",
+   "rotulo": "Empresas negativadas",
+   "valor": 8.9,
+   "texto": "8,9 milhões",
+   "detalhe": "Nível sem precedentes, segundo a Serasa Experian.",
+   "fonte": "Gazeta do Povo / Serasa",
+   "url": "https://www.gazetadopovo.com.br/economia/inadimplencia-recorde-governo-lula-guerra-no-ira/"
+  },
+  {
+   "id": "pobres",
+   "grupo": "critica",
+   "rotulo": "Brasileiros ainda na pobreza",
+   "valor": 52.8,
+   "texto": "52,8 milhões",
+   "detalhe": "24,8% da população em 2025. Extrema pobreza parada em 4,6% (9,8 milhões).",
+   "fonte": "IstoÉ Dinheiro / IBGE (SIS 2026)",
+   "url": "https://istoedinheiro.com.br/pobreza-brasil-2025-ibge-emprego-renda"
+  },
+  {
+   "id": "criancas",
+   "grupo": "critica",
+   "rotulo": "Crianças até 14 anos na pobreza",
+   "valor": 42.1,
+   "texto": "42,1%",
+   "detalhe": "8,3% delas na extrema pobreza (IBGE, 2025).",
+   "fonte": "A Crítica / IBGE (SIS 2026)",
+   "url": "https://acritica.net/economia/pobreza-cai-ao-menor-nivel-desde-2012-mas-ainda-atinge-528-milhoes-de-brasileiros/"
+  },
+  {
+   "id": "dependencia",
+   "grupo": "critica",
+   "rotulo": "Renda dos extremamente pobres vinda do governo",
+   "valor": 71.2,
+   "texto": "71,2%",
+   "detalhe": "Só 23% vem do trabalho: argumento de dependência do Estado.",
+   "fonte": "Sul21 / IBGE (SIS 2026)",
+   "url": "https://sul21.com.br/?p=913285"
+  },
+  {
+   "id": "pib",
+   "grupo": "critica",
+   "rotulo": "PIB no 3º trimestre",
+   "valor": -0.4,
+   "texto": "−0,4%",
+   "detalhe": "Primeira queda trimestral desde 2021, pior que o previsto. Serviços e comércio puxaram a queda.",
+   "fonte": "IstoÉ / IBGE",
+   "url": "https://istoe.com.br/pib-brasil-cai-04-terceiro-trimestre-2026-ibge"
+  },
+  {
+   "id": "caged",
+   "grupo": "critica",
+   "rotulo": "Empregos com carteira criados em outubro",
+   "valor": 3271,
+   "texto": "3.271",
+   "detalhe": "Pior outubro do Novo Caged (desde 2020). Mercado esperava 77,5 mil. Indústria, construção e agro fecharam vagas.",
+   "fonte": "SBT News / Ministério do Trabalho",
+   "url": "https://sbtnews.sbt.com.br/noticia/economia/caged-criacao-de-empregos-despenca-para-3-mil-em-outubro"
+  },
+  {
+   "id": "caged_ano",
+   "grupo": "critica",
+   "rotulo": "Queda na criação de empregos em 2026",
+   "valor": -30.7,
+   "texto": "−30,7%",
+   "detalhe": "De janeiro a outubro: 1,26 milhão de vagas, contra 1,82 milhão no mesmo período de 2025. Menor saldo desde 2020.",
+   "fonte": "O Liberal / Caged",
+   "url": "https://www.oliberal.com/economia/saldo-liquido-de-emprego-formal-e-positivo-em-3-271-vagas-em-outubro-diz-caged-1.1199822"
+  },
+  {
+   "id": "rj",
+   "grupo": "critica",
+   "rotulo": "Empresas em recuperação judicial",
+   "valor": 6341,
+   "texto": "6.341",
+   "detalhe": "Recorde no 1º semestre de 2026, alta de 66% em três anos (RGF-BizDoc).",
+   "fonte": "Bloomberg Línea",
+   "url": "https://www.bloomberglinea.com.br/negocios/ha-vida-apos-a-recuperacao-judicial-levantamento-mostra-que-77-das-empresas-quebram/"
+  },
+  {
+   "id": "gigantes",
+   "grupo": "critica",
+   "rotulo": "Dívida das gigantes em recuperação",
+   "valor": 180,
+   "texto": "≈ R$ 180 bilhões",
+   "detalhe": "Raízen, Braskem, Casas Bahia, Ambipar, InterCement, GPA, Oncoclínicas e outras, nos últimos dois anos.",
+   "fonte": "TNH1 / Estadão",
+   "url": "https://www.tnh1.com.br/noticia/nid/o-valor-da-quebradeira-das-grandes-empresas-r-180-bilhoes/"
+  },
+  {
+   "id": "correios",
+   "grupo": "critica",
+   "rotulo": "Prejuízo dos Correios em 2025",
+   "valor": 8.5,
+   "texto": "R$ 8,5 bilhões",
+   "detalhe": "Pior da história, o triplo de 2024. O ministro da Fazenda prevê até R$ 10 bi em 2026.",
+   "fonte": "Agência Brasil",
+   "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-04/prejuizo-dos-correios-chega-r-85-bilhoes-em-2025"
+  },
+  {
+   "id": "c_desemprego",
+   "grupo": "contraponto",
+   "rotulo": "Desemprego",
+   "valor": 5.1,
+   "texto": "5,1%",
+   "detalhe": "Trimestre até out/2026, igual ao menor nível da série (desde 2012).",
+   "fonte": "Agência Gov / IBGE",
+   "url": "https://agenciagov.ebc.com.br/noticias/202611/desemprego-cai-no-pais-e-iguala-menor-patamar-da-serie"
+  },
+  {
+   "id": "c_pobreza",
+   "grupo": "contraponto",
+   "rotulo": "Taxa de pobreza",
+   "valor": 24.8,
+   "texto": "24,8%",
+   "detalhe": "Menor da série histórica; 3,4 milhões saíram da pobreza em 2025.",
+   "fonte": "Sul21 / IBGE",
+   "url": "https://sul21.com.br/?p=913285"
+  },
+  {
+   "id": "c_renda",
+   "grupo": "contraponto",
+   "rotulo": "Renda média do trabalho",
+   "valor": 3790,
+   "texto": "R$ 3.790",
+   "detalhe": "Alta real de 3,6% em um ano (3º tri/2026).",
+   "fonte": "Fundação Perseu Abramo / IBGE",
+   "url": "https://fpabramo.org.br/?p=261115"
+  },
+  {
+   "id": "c_aprov",
+   "grupo": "contraponto",
+   "rotulo": "Aprovação de Lula (AtlasIntel)",
+   "valor": 48,
+   "texto": "48%",
+   "detalhe": "Contra 49,2% de desaprovação: empate técnico, e a desaprovação vem caindo desde outubro.",
+   "fonte": "Times Brasil / AtlasIntel",
+   "url": "https://timesbrasil.com.br/brasil/lula-tem-492-de-desaprovacao-e-governo-e-mal-avaliado-por-454-aponta-pesquisa-atlasintel/"
+  }
+ ],
+ "divida": [
+  {
+   "periodo": "Dez/2022",
+   "pct_pib": 71.7
+  },
+  {
+   "periodo": "Nov/2025",
+   "pct_pib": 79
+  },
+  {
+   "periodo": "Set/2026",
+   "pct_pib": 82.9
+  },
+  {
+   "periodo": "Out/2026",
+   "pct_pib": 83.7
+  }
+ ],
+ "inadimplencia": [
+  {
+   "periodo": "2016",
+   "milhoes": 59
+  },
+  {
+   "periodo": "Dez/2025",
+   "milhoes": 81.2
+  },
+  {
+   "periodo": "Fev/2026",
+   "milhoes": 81.7
+  },
+  {
+   "periodo": "Set/2026",
+   "milhoes": 84.2
+  },
+  {
+   "periodo": "Out/2026",
+   "milhoes": 84.6
+  }
+ ],
+ "pautas": [
+  {
+   "id": "p7",
+   "tema": "Quebradeira das grandes empresas",
+   "fato": "Raízen (R$ 65 bi), Braskem, Casas Bahia (R$ 17 bi), GPA e Habib's foram à Justiça renegociar dívidas; 21 das 357 empresas da Bolsa estão em recuperação judicial.",
+   "ressalva": "Especialistas culpam sobretudo os juros altos, que são decididos pelo Banco Central; algumas empresas têm problemas próprios de gestão.",
+   "fonte": "Forbes / Carta Capital",
+   "url": "https://forbes.com.br/forbes-money/2026/10/de-raizen-a-casas-bahia-15-empresas-tentam-reestruturar-dividas-em-2026/"
+  },
+  {
+   "id": "p8",
+   "tema": "Freio no emprego e PIB negativo",
+   "fato": "Outubro teve só 3.271 vagas com carteira, o pior outubro da série, e o PIB caiu 0,4% no 3º trimestre.",
+   "ressalva": "O desemprego segue na mínima (5,1%) e o PIB ainda cresce 1,1% contra 2025. Fale em freada, não em recessão.",
+   "fonte": "SBT News / IBGE",
+   "url": "https://sbtnews.sbt.com.br/noticia/economia/caged-criacao-de-empregos-despenca-para-3-mil-em-outubro"
+  },
+  {
+   "id": "p9",
+   "tema": "Rombo dos Correios e das estatais",
+   "fato": "Correios com prejuízo recorde de R$ 8,5 bi em 2025 e 16 trimestres seguidos no vermelho; estatais federais com o pior déficit em 24 anos.",
+   "ressalva": "O governo diz que parte é provisão judicial e que há plano de reestruturação. Número é sólido.",
+   "fonte": "Agência Brasil / Gazeta do Povo",
+   "url": "https://www.gazetadopovo.com.br/economia/deficit-de-estatais-federais-bate-recorde-e-supera-rombo-de-2025/"
+  },
+  {
+   "id": "p1",
+   "tema": "Fraude no INSS",
+   "fato": "Desvio de até R$ 6,3 bilhões em descontos de cerca de 6 milhões de aposentados; um ministro caiu.",
+   "ressalva": "O esquema vai de 2019 a 2024, ou seja, começou no governo Bolsonaro. O governo vai usar isso.",
+   "fonte": "Financial Times (via El Cronista)",
+   "url": "https://www.cronista.com/financial-times/el-fraude-en-las-jubilaciones-de-brasil-complica-las-chances-de-reeleccion-de-lula"
+  },
+  {
+   "id": "p2",
+   "tema": "CPMI do INSS e Lulinha",
+   "fato": "Relatório final pediu indiciamento e prisão preventiva de Lulinha; a base do governo derrubou o texto por 19 a 12.",
+   "ressalva": "Relatório rejeitado, sem valor oficial. A defesa nega e diz que ele não é alvo formal da PF: não afirmar culpa.",
+   "fonte": "InfoMoney / A Tarde",
+   "url": "https://www.infomoney.com.br/politica/cpi-do-inss-rejeita-relatorio-final-e-indiciamento-de-lulinha-e-mais-215/"
+  },
+  {
+   "id": "p3",
+   "tema": "Inadimplência recorde",
+   "fato": "84,6 milhões de brasileiros com conta vencida; mais da metade dos adultos.",
+   "ressalva": "Acontece com desemprego na mínima histórica; a Serasa liga ao juro alto, decidido pelo Banco Central.",
+   "fonte": "Band / Serasa",
+   "url": "https://www.band.com.br/nacional/sp/inadimplencia-bate-recorde-e-atinge-846-milhoes-de-brasileiros-2"
+  },
+  {
+   "id": "p4",
+   "tema": "Dívida pública disparando",
+   "fato": "Dívida bruta subiu de 71,7% para 83,7% do PIB no 3º mandato; R$ 11,3 trilhões.",
+   "ressalva": "Boa parte da alta vem de juros sobre a dívida. Dado sólido e oficial (BC).",
+   "fonte": "SBT News / Banco Central",
+   "url": "https://sbtnews.sbt.com.br/noticia/economia/divida-publica-chega-a-r-11-3-tri-e-atinge-83-7-do-pib"
+  },
+  {
+   "id": "p5",
+   "tema": "Comida mais cara",
+   "fato": "Inflação em 12 meses acima do teto da meta, puxada por alimentos.",
+   "ressalva": "Na mensal a inflação desacelerou; usar o acumulado em 12 meses.",
+   "fonte": "Itatiaia / IBGE",
+   "url": "https://www.itatiaia.com.br/economia/previa-da-inflacao-desacelera-para-022-em-novembro-mas-alimentos-disparam/"
+  },
+  {
+   "id": "p6",
+   "tema": "Banco Master / BRB",
+   "fato": "Escândalo bilionário citado pela imprensa como pressão sobre o governo; investigações no STF com André Mendonça.",
+   "ressalva": "O PT tenta ligar o caso à gestão Bolsonaro (\"BolsoMaster\"). Checar cada nome antes de citar.",
+   "fonte": "Gazeta do Povo",
+   "url": "https://www.gazetadopovo.com.br/republica/lula-tenta-transformar-caso-master-em-discurso-de-caca-aos-magnatas-da-corrupcao/"
+  }
+ ]
+}

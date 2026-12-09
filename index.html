@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>O Brasil que o governo não mostra — Painel</title>
+<style>
+:root{--bg:#0f1115;--panel:#181b22;--line:#2a2f3a;--fg:#eef0f4;--muted:#9aa3b2;--bad:#ff5a4e;--ok:#3ecf8e;--warn:#f5b84a;--acc:#6b8cff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 18px 48px;display:flex;flex-direction:column;gap:36px}
+.kicker{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--bad);font-weight:700}
+h1{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:clamp(28px,5vw,46px);line-height:1.08;margin:6px 0 10px}
+.lead{font-size:clamp(17px,2.2vw,21px);line-height:1.45;margin:0;max-width:62ch}
+.lead b{color:var(--bad)}
+.upd{color:var(--muted);font-size:13px;margin-top:10px}
+.hint{display:inline-block;margin-top:10px;font-size:13px;color:var(--acc)}
+h2{font-family:Georgia,serif;font-weight:400;font-size:26px;margin:0 0 4px}
+.sub{color:var(--muted);margin:0 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.critica{border-top:3px solid var(--bad)}.contraponto{border-top:3px solid var(--ok)}
+.clk{cursor:pointer;transition:transform .12s,border-color .12s}
+.clk:hover{transform:translateY(-2px);border-color:var(--acc)}
+.cta{font-size:12px;color:var(--acc);font-weight:600;margin-top:4px}
+.lbl{font-size:12px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.05em}
+.val{font-family:Georgia,serif;font-size:32px;font-variant-numeric:tabular-nums}
+.critica .val{color:var(--bad)}.contraponto .val{color:var(--ok)}
+.det{margin:0;line-height:1.4;font-size:15px}
+.src{font-size:12px;color:var(--muted);margin-top:auto}
+a{color:inherit}
+.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px}
+.chart{position:relative;min-height:240px}
+.chart svg text{fill:var(--muted);font-size:12px}.chart .lab{fill:var(--fg);font-weight:700}
+.tbl{width:100%;border-collapse:collapse;font-size:15px}
+.tblwrap{overflow-x:auto}
+.tbl th{text-align:left;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;padding:8px;border-bottom:1px solid var(--line)}
+.tbl td{padding:12px 8px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.4;min-width:150px}
+.tbl td:first-child{font-weight:700;min-width:120px}.tbl td.res{color:var(--warn)}
+.tbl tr.clk:hover td{background:#1f2430}
+.vbtn{background:var(--acc);color:#fff;border:0;border-radius:8px;padding:8px 10px;font-weight:700;cursor:pointer;white-space:nowrap}
+.note{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--warn);border-radius:12px;padding:14px 18px;line-height:1.5}
+.note p{margin:0 0 6px}
+.studio{position:fixed;inset:0;background:var(--bg);z-index:50;overflow-y:auto;display:none}
+.studio.on{display:block}
+.st-wrap{max-width:980px;margin:0 auto;padding:22px 18px 60px;display:flex;flex-direction:column;gap:18px}
+.st-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.back{background:none;border:1px solid var(--line);color:var(--fg);border-radius:8px;padding:8px 12px;cursor:pointer}
+.st-title{font-family:Georgia,serif;font-size:clamp(24px,4vw,34px);margin:0}
+.st-fato{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;line-height:1.5}
+.st-fato .res{color:var(--warn);font-size:14px;margin-top:8px}
+.opts{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.opts label{font-size:13px;color:var(--muted)}
+.opts select{background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:7px 10px}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.box-h{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.box-h h3{margin:0;font-size:18px}
+.copy{background:var(--acc);color:#fff;border:0;border-radius:8px;padding:8px 12px;font-weight:700;cursor:pointer}
+textarea{width:100%;min-height:300px;background:#0b0d11;color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:12px;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;resize:vertical}
+.tip{font-size:13px;color:var(--muted);line-height:1.5}
+</style>
+</head>
+<body>
+<div class="wrap" id="painel">
+<header>
+ <div class="kicker">Painel de oposição · Brasil</div>
+ <h1>O Brasil que o governo não mostra</h1>
+ <p class="lead">A dívida do governo chegou a <b data-k="divida">—</b>, <b data-k="inadimplentes">—</b> de brasileiros estão com o nome sujo e <b data-k="pobres">—</b> seguem na pobreza, enquanto Lula se prepara para o quarto mandato.</p>
+ <div class="upd">Atualizado em <span id="upd">—</span></div>
+ <div class="hint">🎬 Clique em qualquer card ou matéria para gerar o roteiro e o prompt do vídeo.</div>
+</header>
+<section><h2>Os números do aperto</h2><p class="sub">Dados oficiais (Banco Central, IBGE, Ministério do Trabalho) e da Serasa, com a fonte de cada um.</p><div class="grid" id="g-critica"></div></section>
+<section><h2>A tendência</h2><p class="sub">Duas curvas que só sobem desde 2022.</p>
+ <div class="charts">
+  <div class="card"><div class="lbl">Dívida bruta do governo geral, % do PIB</div><div class="chart" id="c-div"></div><div class="src">Fonte: Banco Central</div></div>
+  <div class="card"><div class="lbl">Brasileiros inadimplentes, milhões</div><div class="chart" id="c-inad"></div><div class="src">Fonte: Serasa, Mapa da Inadimplência</div></div>
+ </div></section>
+<section><h2>Pautas com potencial de repercussão</h2><p class="sub">Clique numa pauta para montar o vídeo. A coluna “Cuidado” é só para a equipe.</p>
+ <div class="card tblwrap"><table class="tbl"><thead><tr><th>Tema</th><th>O fato</th><th>Cuidado</th><th>Fonte</th><th></th></tr></thead><tbody id="pautas"></tbody></table></div></section>
+<section><h2>O que o governo vai responder</h2><p class="sub">Números oficiais que o outro lado vai usar. Prepare a resposta antes de publicar.</p><div class="grid" id="g-contraponto"></div></section>
+<div class="note"><p><b>Sobre o termo “miséria”.</b> O IBGE registra a pobreza no menor nível da série. O ataque que se sustenta é: endividamento recorde, dívida pública em alta, juros altos, comida cara, empresas quebrando e mais de 50 milhões ainda pobres.</p></div>
+</div>
+
+<div class="studio" id="studio" role="dialog" aria-modal="true" aria-labelledby="st-title">
+ <div class="st-wrap">
+  <div class="st-top"><button class="back" id="st-back">← Voltar ao painel</button><span class="kicker">Estúdio de vídeo</span></div>
+  <h2 class="st-title" id="st-title">—</h2>
+  <div class="st-fato"><div id="st-fato">—</div><div class="src" style="margin-top:8px">Fonte: <span id="st-fonte">—</span></div><div class="res" id="st-res"></div></div>
+  <div class="opts">
+   <label>Duração <select id="op-dur"><option value="30">30 s</option><option value="45">45 s</option><option value="60">60 s</option></select></label>
+   <label>Formato <select id="op-fmt"><option value="v">Vertical 9:16 (Reels/TikTok/Shorts)</option><option value="h">Horizontal 16:9 (YouTube)</option><option value="q">Quadrado 1:1 (Feed)</option></select></label>
+   <label>Tom <select id="op-tom"><option value="indignado">Indignado</option><option value="jornalistico">Jornalístico</option><option value="ironico">Irônico</option></select></label>
+  </div>
+  <div class="box">
+   <div class="box-h"><h3>1. Roteiro</h3><button class="copy" data-copy="t-rot">Copiar roteiro</button></div>
+   <textarea id="t-rot" spellcheck="false"></textarea>
+   <div class="tip">Pode editar o texto aqui. O prompt abaixo é refeito quando você muda as opções; para levar as suas edições do roteiro, clique em “Atualizar prompt”.</div>
+  </div>
+  <div class="box">
+   <div class="box-h"><h3>2. Prompt para o Claude Code</h3><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="back" id="st-sync">Atualizar prompt</button><button class="copy" data-copy="t-pr">Copiar prompt</button></div></div>
+   <textarea id="t-pr" spellcheck="false"></textarea>
+   <div class="tip">Como usar: crie uma pasta vazia, abra o terminal nela, rode <b>claude</b> e cole o prompt. O Claude Code monta o projeto (Remotion), cria as animações e gera o arquivo <b>video.mp4</b>.</div>
+  </div>
+ </div>
+</div>
+
+<script id="dados-embutidos" type="application/json">{"atualizado_em":"2026-12-09T12:14:34Z","indicadores":[{"id":"inadimplentes","grupo":"critica","rotulo":"Brasileiros inadimplentes","valor":84.6,"texto":"84,6 milhões","detalhe":"Recorde histórico (Serasa, out/2026). Em set/2026, pela 1ª vez mais da metade dos adultos (51,1%).","fonte":"Band / Serasa","url":"https://www.band.com.br/nacional/sp/inadimplencia-bate-recorde-e-atinge-846-milhoes-de-brasileiros-2"},{"id":"divida","grupo":"critica","rotulo":"Dívida bruta do governo","valor":83.7,"texto":"83,7% do PIB","detalhe":"Out/2026, maior nível desde mar/2021. Era 71,7% em dez/2022: +12 pontos no 3º mandato.","fonte":"Folhapress / Banco Central","url":"https://www.tnh1.com.br/noticia/nid/divida-bruta-do-brasil-sobe-a-837-do-pib-em-outubro-nivel-mais-alto-em-cinco-anos-mostra-bc/"},{"id":"juros_divida","grupo":"critica","rotulo":"Juros pagos sobre a dívida (12 meses)","valor":1.216,"texto":"R$ 1,216 trilhão","detalhe":"Acumulado em 12 meses até out/2026.","fonte":"Times Brasil / Banco Central","url":"https://timesbrasil.com.br/brasil/divida-publica-chega-a-r-113-trilhoes-em-outubro-valor-equivale-a-837-do-pib/"},{"id":"selic","grupo":"critica","rotulo":"Taxa Selic","valor":13.75,"texto":"13,75% ao ano","detalhe":"Ficou em 15% por 10 meses (jun/2025–mar/2026), o maior nível em quase 20 anos. Cortes pararam em nov/2026.","fonte":"Metrópoles / Copom","url":"https://www.metropoles.com/brasil/copom-mantem-taxa-selic-e-juros-ficam-em-1375-ao-ano"},{"id":"inflacao","grupo":"critica","rotulo":"Inflação 12 meses (IPCA-15 nov)","valor":4.64,"texto":"4,64%","detalhe":"Acima do teto da meta (4,5%). Alimentos puxaram a alta; tomate e cebola em destaque.","fonte":"Central do Varejo / IBGE","url":"https://centraldovarejo.com.br/?p=47884"},{"id":"empresas","grupo":"critica","rotulo":"Empresas negativadas","valor":8.9,"texto":"8,9 milhões","detalhe":"Nível sem precedentes, segundo a Serasa Experian.","fonte":"Gazeta do Povo / Serasa","url":"https://www.gazetadopovo.com.br/economia/inadimplencia-recorde-governo-lula-guerra-no-ira/"},{"id":"pobres","grupo":"critica","rotulo":"Brasileiros ainda na pobreza","valor":52.8,"texto":"52,8 milhões","detalhe":"24,8% da população em 2025. Extrema pobreza parada em 4,6% (9,8 milhões).","fonte":"IstoÉ Dinheiro / IBGE (SIS 2026)","url":"https://istoedinheiro.com.br/pobreza-brasil-2025-ibge-emprego-renda"},{"id":"criancas","grupo":"critica","rotulo":"Crianças até 14 anos na pobreza","valor":42.1,"texto":"42,1%","detalhe":"8,3% delas na extrema pobreza (IBGE, 2025).","fonte":"A Crítica / IBGE (SIS 2026)","url":"https://acritica.net/economia/pobreza-cai-ao-menor-nivel-desde-2012-mas-ainda-atinge-528-milhoes-de-brasileiros/"},{"id":"dependencia","grupo":"critica","rotulo":"Renda dos extremamente pobres vinda do governo","valor":71.2,"texto":"71,2%","detalhe":"Só 23% vem do trabalho: argumento de dependência do Estado.","fonte":"Sul21 / IBGE (SIS 2026)","url":"https://sul21.com.br/?p=913285"},{"id":"pib","grupo":"critica","rotulo":"PIB no 3º trimestre","valor":-0.4,"texto":"−0,4%","detalhe":"Primeira queda trimestral desde 2021, pior que o previsto. Serviços e comércio puxaram a queda.","fonte":"IstoÉ / IBGE","url":"https://istoe.com.br/pib-brasil-cai-04-terceiro-trimestre-2026-ibge"},{"id":"caged","grupo":"critica","rotulo":"Empregos com carteira criados em outubro","valor":3271,"texto":"3.271","detalhe":"Pior outubro do Novo Caged (desde 2020). Mercado esperava 77,5 mil. Indústria, construção e agro fecharam vagas.","fonte":"SBT News / Ministério do Trabalho","url":"https://sbtnews.sbt.com.br/noticia/economia/caged-criacao-de-empregos-despenca-para-3-mil-em-outubro"},{"id":"caged_ano","grupo":"critica","rotulo":"Queda na criação de empregos em 2026","valor":-30.7,"texto":"−30,7%","detalhe":"De janeiro a outubro: 1,26 milhão de vagas, contra 1,82 milhão no mesmo período de 2025. Menor saldo desde 2020.","fonte":"O Liberal / Caged","url":"https://www.oliberal.com/economia/saldo-liquido-de-emprego-formal-e-positivo-em-3-271-vagas-em-outubro-diz-caged-1.1199822"},{"id":"rj","grupo":"critica","rotulo":"Empresas em recuperação judicial","valor":6341,"texto":"6.341","detalhe":"Recorde no 1º semestre de 2026, alta de 66% em três anos (RGF-BizDoc).","fonte":"Bloomberg Línea","url":"https://www.bloomberglinea.com.br/negocios/ha-vida-apos-a-recuperacao-judicial-levantamento-mostra-que-77-das-empresas-quebram/"},{"id":"gigantes","grupo":"critica","rotulo":"Dívida das gigantes em recuperação","valor":180,"texto":"≈ R$ 180 bilhões","detalhe":"Raízen, Braskem, Casas Bahia, Ambipar, InterCement, GPA, Oncoclínicas e outras, nos últimos dois anos.","fonte":"TNH1 / Estadão","url":"https://www.tnh1.com.br/noticia/nid/o-valor-da-quebradeira-das-grandes-empresas-r-180-bilhoes/"},{"id":"correios","grupo":"critica","rotulo":"Prejuízo dos Correios em 2025","valor":8.5,"texto":"R$ 8,5 bilhões","detalhe":"Pior da história, o triplo de 2024. O ministro da Fazenda prevê até R$ 10 bi em 2026.","fonte":"Agência Brasil","url":"https://agenciabrasil.ebc.com.br/economia/noticia/2026-04/prejuizo-dos-correios-chega-r-85-bilhoes-em-2025"},{"id":"c_desemprego","grupo":"contraponto","rotulo":"Desemprego","valor":5.1,"texto":"5,1%","detalhe":"Trimestre até out/2026, igual ao menor nível da série (desde 2012).","fonte":"Agência Gov / IBGE","url":"https://agenciagov.ebc.com.br/noticias/202611/desemprego-cai-no-pais-e-iguala-menor-patamar-da-serie"},{"id":"c_pobreza","grupo":"contraponto","rotulo":"Taxa de pobreza","valor":24.8,"texto":"24,8%","detalhe":"Menor da série histórica; 3,4 milhões saíram da pobreza em 2025.","fonte":"Sul21 / IBGE","url":"https://sul21.com.br/?p=913285"},{"id":"c_renda","grupo":"contraponto","rotulo":"Renda média do trabalho","valor":3790,"texto":"R$ 3.790","detalhe":"Alta real de 3,6% em um ano (3º tri/2026).","fonte":"Fundação Perseu Abramo / IBGE","url":"https://fpabramo.org.br/?p=261115"},{"id":"c_aprov","grupo":"contraponto","rotulo":"Aprovação de Lula (AtlasIntel)","valor":48,"texto":"48%","detalhe":"Contra 49,2% de desaprovação: empate técnico, e a desaprovação vem caindo desde outubro.","fonte":"Times Brasil / AtlasIntel","url":"https://timesbrasil.com.br/brasil/lula-tem-492-de-desaprovacao-e-governo-e-mal-avaliado-por-454-aponta-pesquisa-atlasintel/"}],"divida":[{"periodo":"Dez/2022","pct_pib":71.7},{"periodo":"Nov/2025","pct_pib":79},{"periodo":"Set/2026","pct_pib":82.9},{"periodo":"Out/2026","pct_pib":83.7}],"inadimplencia":[{"periodo":"2016","milhoes":59},{"periodo":"Dez/2025","milhoes":81.2},{"periodo":"Fev/2026","milhoes":81.7},{"periodo":"Set/2026","milhoes":84.2},{"periodo":"Out/2026","milhoes":84.6}],"pautas":[{"id":"p7","tema":"Quebradeira das grandes empresas","fato":"Raízen (R$ 65 bi), Braskem, Casas Bahia (R$ 17 bi), GPA e Habib's foram à Justiça renegociar dívidas; 21 das 357 empresas da Bolsa estão em recuperação judicial.","ressalva":"Especialistas culpam sobretudo os juros altos, que são decididos pelo Banco Central; algumas empresas têm problemas próprios de gestão.","fonte":"Forbes / Carta Capital","url":"https://forbes.com.br/forbes-money/2026/10/de-raizen-a-casas-bahia-15-empresas-tentam-reestruturar-dividas-em-2026/"},{"id":"p8","tema":"Freio no emprego e PIB negativo","fato":"Outubro teve só 3.271 vagas com carteira, o pior outubro da série, e o PIB caiu 0,4% no 3º trimestre.","ressalva":"O desemprego segue na mínima (5,1%) e o PIB ainda cresce 1,1% contra 2025. Fale em freada, não em recessão.","fonte":"SBT News / IBGE","url":"https://sbtnews.sbt.com.br/noticia/economia/caged-criacao-de-empregos-despenca-para-3-mil-em-outubro"},{"id":"p9","tema":"Rombo dos Correios e das estatais","fato":"Correios com prejuízo recorde de R$ 8,5 bi em 2025 e 16 trimestres seguidos no vermelho; estatais federais com o pior déficit em 24 anos.","ressalva":"O governo diz que parte é provisão judicial e que há plano de reestruturação. Número é sólido.","fonte":"Agência Brasil / Gazeta do Povo","url":"https://www.gazetadopovo.com.br/economia/deficit-de-estatais-federais-bate-recorde-e-supera-rombo-de-2025/"},{"id":"p1","tema":"Fraude no INSS","fato":"Desvio de até R$ 6,3 bilhões em descontos de cerca de 6 milhões de aposentados; um ministro caiu.","ressalva":"O esquema vai de 2019 a 2024, ou seja, começou no governo Bolsonaro. O governo vai usar isso.","fonte":"Financial Times (via El Cronista)","url":"https://www.cronista.com/financial-times/el-fraude-en-las-jubilaciones-de-brasil-complica-las-chances-de-reeleccion-de-lula"},{"id":"p2","tema":"CPMI do INSS e Lulinha","fato":"Relatório final pediu indiciamento e prisão preventiva de Lulinha; a base do governo derrubou o texto por 19 a 12.","ressalva":"Relatório rejeitado, sem valor oficial. A defesa nega e diz que ele não é alvo formal da PF: não afirmar culpa.","fonte":"InfoMoney / A Tarde","url":"https://www.infomoney.com.br/politica/cpi-do-inss-rejeita-relatorio-final-e-indiciamento-de-lulinha-e-mais-215/"},{"id":"p3","tema":"Inadimplência recorde","fato":"84,6 milhões de brasileiros com conta vencida; mais da metade dos adultos.","ressalva":"Acontece com desemprego na mínima histórica; a Serasa liga ao juro alto, decidido pelo Banco Central.","fonte":"Band / Serasa","url":"https://www.band.com.br/nacional/sp/inadimplencia-bate-recorde-e-atinge-846-milhoes-de-brasileiros-2"},{"id":"p4","tema":"Dívida pública disparando","fato":"Dívida bruta subiu de 71,7% para 83,7% do PIB no 3º mandato; R$ 11,3 trilhões.","ressalva":"Boa parte da alta vem de juros sobre a dívida. Dado sólido e oficial (BC).","fonte":"SBT News / Banco Central","url":"https://sbtnews.sbt.com.br/noticia/economia/divida-publica-chega-a-r-11-3-tri-e-atinge-83-7-do-pib"},{"id":"p5","tema":"Comida mais cara","fato":"Inflação em 12 meses acima do teto da meta, puxada por alimentos.","ressalva":"Na mensal a inflação desacelerou; usar o acumulado em 12 meses.","fonte":"Itatiaia / IBGE","url":"https://www.itatiaia.com.br/economia/previa-da-inflacao-desacelera-para-022-em-novembro-mas-alimentos-disparam/"},{"id":"p6","tema":"Banco Master / BRB","fato":"Escândalo bilionário citado pela imprensa como pressão sobre o governo; investigações no STF com André Mendonça.","ressalva":"O PT tenta ligar o caso à gestão Bolsonaro (\"BolsoMaster\"). Checar cada nome antes de citar.","fonte":"Gazeta do Povo","url":"https://www.gazetadopovo.com.br/republica/lula-tenta-transformar-caso-master-em-discurso-de-caca-aos-magnatas-da-corrupcao/"}]}</script>
+<script>
+(function(){
+var EMB=JSON.parse(document.getElementById('dados-embutidos').textContent);
+var DATA=EMB, ITEMS={};
+function el(t,c,txt){var e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e;}
+function link(url,txt){if(/^https?:\/\//.test(url||'')){var a=el('a',null,txt);a.href=url;a.target='_blank';a.rel='noopener';a.onclick=function(ev){ev.stopPropagation();};return a;}return document.createTextNode(txt);}
+function svgEl(t,attrs){var e=document.createElementNS('http://www.w3.org/2000/svg',t);for(var k in attrs)e.setAttribute(k,attrs[k]);return e;}
+function chart(box,rows,unit,kind){
+ box.innerHTML='';var W=box.clientWidth||320,H=240,m={t:26,r:10,b:28,l:10};
+ var vals=rows.map(function(r){return r.v;}),mx=Math.max.apply(null,vals)*1.08,mn=kind==='bar'?0:Math.min.apply(null,vals)*0.92;
+ var bw=(W-m.l-m.r)/rows.length,y=function(v){return m.t+(H-m.t-m.b)*(1-(v-mn)/(mx-mn));};
+ var s=svgEl('svg',{width:W,height:H,role:'img','aria-label':rows.map(function(r){return r.p+': '+r.v+unit;}).join('; ')});
+ var fmt=function(v){return v.toLocaleString('pt-BR',{maximumFractionDigits:1})+unit;};
+ var pts=[];
+ rows.forEach(function(r,i){var cx=m.l+bw*i+bw/2;
+  if(kind==='bar'){s.appendChild(svgEl('rect',{x:cx-bw*0.32,width:bw*0.64,y:y(r.v),height:H-m.b-y(r.v),rx:3,fill:i===rows.length-1?'#ff5a4e':'#6b8cff'}));}
+  else pts.push(cx+','+y(r.v));
+  var t=svgEl('text',{x:cx,y:y(r.v)-9,'text-anchor':'middle','class':'lab'});t.textContent=fmt(r.v);s.appendChild(t);
+  var l=svgEl('text',{x:cx,y:H-8,'text-anchor':'middle'});l.textContent=r.p;s.appendChild(l);
+ });
+ if(kind!=='bar'){s.insertBefore(svgEl('polyline',{points:pts.join(' '),fill:'none',stroke:'#ff5a4e','stroke-width':2.5}),s.firstChild);
+  pts.forEach(function(p){var xy=p.split(',');s.appendChild(svgEl('circle',{cx:xy[0],cy:xy[1],r:5,fill:'#ff5a4e'}));});}
+ box.appendChild(s);
+}
+function fromInd(r){return {id:'i-'+r.id,titulo:r.rotulo+': '+r.texto,numero:r.texto,rotulo:r.rotulo,fato:r.detalhe,ressalva:r.grupo==='contraponto'?'Este é um número favorável ao governo: use para preparar resposta, não como ataque.':'',fonte:r.fonte,url:r.url};}
+function fromPauta(p){return {id:'p-'+p.id,titulo:p.tema,numero:'',rotulo:p.tema,fato:p.fato,ressalva:p.ressalva,fonte:p.fonte,url:p.url};}
+function openVideo(id){location.hash='video='+encodeURIComponent(id);}
+function render(D){
+ DATA=D;ITEMS={};
+ document.getElementById('upd').textContent=new Date(D.atualizado_em).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'});
+ var by={};D.indicadores.forEach(function(r){by[r.id]=r;ITEMS['i-'+r.id]=fromInd(r);});
+ D.pautas.forEach(function(p){ITEMS['p-'+p.id]=fromPauta(p);});
+ document.querySelectorAll('[data-k]').forEach(function(b){var r=by[b.getAttribute('data-k')];b.textContent=r?r.texto:'—';});
+ ['critica','contraponto'].forEach(function(g){var box=document.getElementById('g-'+g);box.innerHTML='';
+  D.indicadores.filter(function(r){return r.grupo===g;}).forEach(function(r){
+   var c=el('article','card clk '+g);c.tabIndex=0;c.setAttribute('role','button');
+   c.appendChild(el('div','lbl',r.rotulo));c.appendChild(el('div','val',r.texto));c.appendChild(el('p','det',r.detalhe));
+   var s=el('div','src','Fonte: ');s.appendChild(link(r.url,r.fonte));c.appendChild(s);
+   c.appendChild(el('div','cta','🎬 Criar vídeo'));
+   c.onclick=function(){openVideo('i-'+r.id);};c.onkeydown=function(e){if(e.key==='Enter')openVideo('i-'+r.id);};
+   box.appendChild(c);});});
+ var tb=document.getElementById('pautas');tb.innerHTML='';
+ D.pautas.forEach(function(p){var tr=el('tr','clk');tr.appendChild(el('td',null,p.tema));tr.appendChild(el('td',null,p.fato));tr.appendChild(el('td','res',p.ressalva));var td=el('td');td.appendChild(link(p.url,p.fonte));tr.appendChild(td);
+  var tb2=el('td');var b=el('button','vbtn','🎬 Vídeo');tb2.appendChild(b);tr.appendChild(tb2);
+  tr.onclick=function(){openVideo('p-'+p.id);};tb.appendChild(tr);});
+ var draw=function(){chart(document.getElementById('c-div'),D.divida.map(function(r){return{p:r.periodo,v:+r.pct_pib};}),'%','line');
+  chart(document.getElementById('c-inad'),D.inadimplencia.map(function(r){return{p:r.periodo,v:+r.milhoes};}),' mi','bar');};
+ draw();window.onresize=draw;
+ route();
+}
+var GANCHO={
+ indignado:function(it){return it.numero?('Você sabia? '+it.rotulo+': '+it.numero+'. E ninguém na TV está falando disso.'):('Isso aqui o governo não quer que você veja: '+it.rotulo.toLowerCase()+'.');},
+ jornalistico:function(it){return it.numero?(it.rotulo+' chega a '+it.numero+'. Veja o que os dados mostram.'):(it.rotulo+': o que dizem os dados oficiais.');},
+ ironico:function(it){return it.numero?('O Brasil vai bem, dizem. Então explica isto: '+it.rotulo.toLowerCase()+', '+it.numero+'.'):('Está tudo ótimo, segundo o governo. Agora olha isso: '+it.rotulo.toLowerCase()+'.');}
+};
+var FECHO={
+ indignado:'Compartilhe antes que esse número suma do noticiário. Siga para mais dados que a grande mídia não mostra.',
+ jornalistico:'Os dados estão na fonte indicada na tela. Siga para acompanhar os números do Brasil.',
+ ironico:'Mas fica tranquilo: segundo o governo, está tudo sob controle. Siga para mais.'
+};
+function tempos(d){d=+d;return d===30?[0,3,15,25,30]:d===45?[0,4,22,37,45]:[0,5,30,50,60];}
+function roteiro(it,o){
+ var t=tempos(o.dur);
+ return [
+ 'ROTEIRO — '+it.titulo,
+ 'Duração: '+o.dur+' s · Formato: '+o.fmtNome+' · Tom: '+o.tom,
+ '',
+ '['+t[0]+'–'+t[1]+'s] GANCHO',
+ 'Narração: '+GANCHO[o.tom](it),
+ 'Tela: '+(it.numero?('número gigante “'+it.numero+'” em vermelho, com o título “'+it.rotulo+'”.'):('título “'+it.rotulo+'” em letras grandes.')),
+ '',
+ '['+t[1]+'–'+t[2]+'s] O FATO',
+ 'Narração: '+it.fato,
+ 'Tela: o texto aparece em legendas grandes, frase por frase.',
+ '',
+ '['+t[2]+'–'+t[3]+'s] A PROVA',
+ 'Narração: Quem diz isso não sou eu: é '+it.fonte+'.',
+ 'Tela: selo “FONTE: '+it.fonte+'” e o link '+it.url,
+ '',
+ '['+t[3]+'–'+t[4]+'s] FECHAMENTO',
+ 'Narração: '+FECHO[o.tom],
+ 'Tela: chamada para seguir o perfil.',
+ '',
+ 'LEGENDA DO POST:',
+ it.titulo+'. '+it.fato+' Fonte: '+it.fonte+' ('+it.url+')',
+ '',
+ (it.ressalva?('⚠ NOTA INTERNA (não falar no vídeo): '+it.ressalva):'')
+ ].join('\n').trim();
+}
+function prompt(it,o,rot){
+ var dims=o.fmt==='v'?'1080x1920 (vertical 9:16)':o.fmt==='h'?'1920x1080 (horizontal 16:9)':'1080x1080 (quadrado 1:1)';
+ return [
+ 'Crie um vídeo curto para redes sociais nesta pasta usando Remotion (React + TypeScript).',
+ '',
+ 'Especificações:',
+ '- Resolução: '+dims+', 30 fps, duração total de '+o.dur+' segundos.',
+ '- Estilo visual: fundo escuro (#0f1115), números de destaque em vermelho (#ff5a4e), texto branco, tipografia grande e forte (sem serifa), legendas grandes e legíveis no celular, animações rápidas de entrada (escala/deslize) a cada frase.',
+ '- Uma cena para cada bloco do roteiro, com os tempos indicados.',
+ '- Na cena “A PROVA”, mostre o nome da fonte e o link na tela por pelo menos 3 segundos.',
+ '- Termine com uma tela de chamada para seguir o perfil.',
+ '- Sem música com direitos autorais. Se quiser trilha, deixe um espaço comentado no código para eu adicionar a minha.',
+ '- Gere também o arquivo narracao.txt só com o texto de narração, na ordem, para eu gravar ou usar em uma ferramenta de voz.',
+ '',
+ 'Regras de conteúdo (obrigatórias):',
+ '- Use exatamente os fatos e números do roteiro. Não invente números, citações nem afirmações novas.',
+ '- Não coloque no vídeo a “NOTA INTERNA”.',
+ '- Não use imagens de pessoas reais nem logotipos de veículos de imprensa; use só tipografia, formas e gráficos simples.',
+ '',
+ 'Passos:',
+ '1. Inicie um projeto Remotion nesta pasta (npx create-video@latest, modelo em branco), instale as dependências.',
+ '2. Crie a composição com as cenas do roteiro.',
+ '3. Renderize para out/video.mp4 (npx remotion render) e me diga onde ficou o arquivo.',
+ '',
+ 'ROTEIRO:',
+ rot
+ ].join('\n');
+}
+var CUR=null;
+function opts(){var f=document.getElementById('op-fmt');return {dur:document.getElementById('op-dur').value,fmt:f.value,fmtNome:f.options[f.selectedIndex].text,tom:document.getElementById('op-tom').value};}
+function build(keepRot){if(!CUR)return;var o=opts();var rt=document.getElementById('t-rot');if(!keepRot)rt.value=roteiro(CUR,o);document.getElementById('t-pr').value=prompt(CUR,o,rt.value);}
+function route(){
+ var m=location.hash.match(/^#video=(.+)$/);var st=document.getElementById('studio');
+ if(!m){st.classList.remove('on');document.body.style.overflow='';return;}
+ var it=ITEMS[decodeURIComponent(m[1])];if(!it){st.classList.remove('on');return;}
+ if(!CUR||CUR.id!==it.id){CUR=it;
+  document.getElementById('st-title').textContent=it.titulo;
+  document.getElementById('st-fato').textContent=it.fato;
+  var f=document.getElementById('st-fonte');f.innerHTML='';f.appendChild(link(it.url,it.fonte));
+  document.getElementById('st-res').textContent=it.ressalva?('⚠ Cuidado (interno): '+it.ressalva):'';
+  build(false);st.scrollTop=0;}
+ st.classList.add('on');document.body.style.overflow='hidden';
+}
+window.addEventListener('hashchange',route);
+document.getElementById('st-back').onclick=function(){history.length>1&&/#video=/.test(location.hash)?history.back():(location.hash='');};
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&/#video=/.test(location.hash))location.hash='';});
+['op-dur','op-fmt','op-tom'].forEach(function(id){document.getElementById(id).onchange=function(){build(false);};});
+document.getElementById('st-sync').onclick=function(){build(true);};
+document.querySelectorAll('[data-copy]').forEach(function(b){b.onclick=function(){
+ var ta=document.getElementById(b.getAttribute('data-copy'));var txt=ta.value,old=b.textContent;
+ var done=function(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent=old;},1500);};
+ if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(txt).then(done,function(){ta.select();document.execCommand('copy');done();});}
+ else{ta.select();document.execCommand('copy');done();}
+};});
+
+render(EMB);
+function pull(){fetch('dados.json?t='+Date.now()).then(function(r){return r.ok?r.json():null;}).then(function(D){if(D&&D.indicadores&&D.atualizado_em!==DATA.atualizado_em)render(D);}).catch(function(){});}
+pull();setInterval(pull,30*60*1000);
+})();
+</script>
+</body>
+</html>
